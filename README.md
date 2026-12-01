@@ -173,9 +173,9 @@
 ### Latest YouTube Videos
 
 <!-- BEGIN YOUTUBE-CARDS -->
+[![Home Firewall vs Wi-Fi Encryption #HomeNetwork #Firewall #Shorts](https://ytcards.demolab.com/?id=8Hk9PNSHlGs&title=Home+Firewall+vs+Wi-Fi+Encryption+%23HomeNetwork+%23Firewall+%23Shorts&lang=en&timestamp=1795999728&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=40 "Home Firewall vs Wi-Fi Encryption #HomeNetwork #Firewall #Shorts")](https://www.youtube.com/shorts/8Hk9PNSHlGs)
 [![10 Essential Cybersecurity Checks for Your Home Network #HomeNetworkSecurity #WiFiPassword](https://ytcards.demolab.com/?id=R1Su2VsHPeE&title=10+Essential+Cybersecurity+Checks+for+Your+Home+Network+%23HomeNetworkSecurity+%23WiFiPassword&lang=en&timestamp=1795995856&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=207 "10 Essential Cybersecurity Checks for Your Home Network #HomeNetworkSecurity #WiFiPassword")](https://www.youtube.com/watch?v=R1Su2VsHPeE)
 [![Cyber Sentinels Hack The Planet - Rock Edition](https://ytcards.demolab.com/?id=8I9zBI0WUXQ&title=Cyber+Sentinels+Hack+The+Planet+-+Rock+Edition&lang=en&timestamp=1709406387&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=330 "Cyber Sentinels Hack The Planet - Rock Edition")](https://www.youtube.com/watch?v=8I9zBI0WUXQ)
-[![Code Crusader](https://ytcards.demolab.com/?id=YZqD-SLGd5c&title=Code+Crusader&lang=en&timestamp=1709406387&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=306 "Code Crusader")](https://www.youtube.com/watch?v=YZqD-SLGd5c)
 <!-- END YOUTUBE-CARDS -->
 
 <!--
