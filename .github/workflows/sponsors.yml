@@ -32,5 +32,7 @@ jobs:
         run: ruby scripts/update-sponsors.rb
 
       - name: Commit changed sponsors
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/commit-readme.sh 'chore(readme): refresh sponsors'

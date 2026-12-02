@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if git diff --quiet -- README.md; then
+if git diff --quiet HEAD -- README.md; then
   echo 'README.md is up to date.'
   exit 0
 fi
 
-git add -- README.md
-git -c user.name='github-actions[bot]' \
-    -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-    commit -m "$1" -- README.md
-git push
+: "${GH_TOKEN:?Expected a GitHub Actions token}"
+original_blob=$(git rev-parse HEAD:README.md)
+base64 < README.md | tr -d '\n' |
+  gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/README.md" \
+    -f branch="$GITHUB_REF_NAME" -f sha="$original_blob" -f message="$1" \
+    -F content=@- --silent

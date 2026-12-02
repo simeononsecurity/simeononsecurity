@@ -49,5 +49,7 @@ jobs:
             --youtube-api-key "$YOUTUBE_API_KEY" --show-duration true
 
       - name: Commit changed YouTube cards
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/commit-readme.sh 'docs(readme): Update YouTube cards'

@@ -28,5 +28,7 @@ jobs:
         run: node scripts/update-readme.js
 
       - name: Commit changed blog grid
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/commit-readme.sh 'chore(readme): refresh latest blog posts grid'
