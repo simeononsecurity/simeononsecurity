@@ -1,19 +1,21 @@
 name: RSS Feed
-# on:
-#   schedule:
-#     - cron: '0 0 * * *'
-#   push:
-#     branches: master
-  
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'README.md'
+      - '.github/workflows/rss.yml'
+      - '.github/workflows/update-readme.yml'
+      - 'scripts/update-readme.js'
+      - 'scripts/commit-readme.sh'
+
+permissions:
+  contents: write
+
 jobs:
-  readme:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: sarisia/actions-readme-feed@v1
-        id: feed
-        with:
-          url: 'https://simeononsecurity.com/rssall.xml'
-          file: 'README.md'
-      - if: ${{ steps.feed.outputs.changed == true }}
-        uses: sarisia/actions-commit@master
+  refresh-grid:
+    uses: ./.github/workflows/update-readme.yml

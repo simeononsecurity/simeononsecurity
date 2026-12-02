@@ -4,15 +4,50 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
   push:
+    branches: [master]
+    paths:
+      - 'README.md'
+      - '.github/workflows/youtube-cards.yml'
+      - 'scripts/commit-readme.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-${{ github.ref }}
+  queue: max
 
 jobs:
-  deploy:
+  update-cards:
     runs-on: ubuntu-latest
     steps:
-      - uses: DenverCoder1/github-readme-youtube-cards@main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          channel_id: UCAE4j1DBQRS9b27rHIVwmeQ
-          comment_tag_name: YOUTUBE-CARDS
-          youtube_api_key: ${{ secrets.YOUTUBE_API_KEY }}
-          show_duration: true
-          max_videos: 3
+          ref: ${{ github.ref_name }}
+
+      # The composite action checks out the triggering SHA, which may be stale
+      # after another queued writer commits. Run its renderer on our checkout.
+      - name: Check out the YouTube Cards renderer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: DenverCoder1/github-readme-youtube-cards
+          ref: cd8fb7cb0151fe4700c337ab27e2f7e51278e197 # 1.8.1
+          path: .youtube-cards
+          persist-credentials: false
+
+      - name: Install renderer dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/youtube-venv"
+          "$RUNNER_TEMP/youtube-venv/bin/pip" install 'feedparser==6.0.14'
+
+      - name: Render the three latest videos
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          "$RUNNER_TEMP/youtube-venv/bin/python" .youtube-cards/action.py \
+            --channel UCAE4j1DBQRS9b27rHIVwmeQ --max-videos 3 \
+            --youtube-api-key "$YOUTUBE_API_KEY" --show-duration true
+
+      - name: Commit changed YouTube cards
+        run: |
+          bash scripts/commit-readme.sh 'docs(readme): Update YouTube cards'

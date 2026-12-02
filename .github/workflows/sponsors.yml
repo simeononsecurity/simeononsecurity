@@ -1,17 +1,36 @@
-name: GitHub Readme YouTube Cards
+name: Update README Sponsors
+
 on:
   schedule:
-    - cron: '0 0 0 * *'
+    - cron: '0 1 1 * *'
   workflow_dispatch:
   push:
+    branches: [master]
+    paths:
+      - 'README.md'
+      - '.github/SPONSORS.yml'
+      - '.github/workflows/sponsors.yml'
+      - 'scripts/update-sponsors.rb'
+      - 'scripts/commit-readme.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-readme-${{ github.ref }}
+  queue: max
 
 jobs:
-  update-sponsors-section:
-    name: Update this repo's README's sponsors.
+  update-sponsors:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: matthewjdegarmo/Sponsors@latest
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          sponsors_file: ./.github/SPONSORS.yaml
-          readme_file: ./README.md
+          ref: ${{ github.ref_name }}
+
+      - name: Render sponsors from the repository list
+        run: ruby scripts/update-sponsors.rb
+
+      - name: Commit changed sponsors
+        run: |
+          bash scripts/commit-readme.sh 'chore(readme): refresh sponsors'

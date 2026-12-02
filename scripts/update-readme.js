@@ -30,7 +30,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const FEED_URL = process.env.FEED_URL || 'https://simeononsecurity.com/index.xml';
+const FEED_URL = process.env.FEED_URL || 'https://simeononsecurity.com/rssall.xml';
 const POST_COUNT = parseInt(process.env.POST_COUNT || '8', 10);
 const COLUMNS = parseInt(process.env.COLUMNS || '4', 10);
 const FALLBACK_IMAGE =
@@ -139,6 +139,14 @@ function extractEntries(xml) {
     while ((m = entryRe.exec(xml)) !== null) blocks.push(m[0]);
   }
   return blocks;
+}
+
+function publicationTime(block) {
+  for (const tag of ['pubDate', 'published', 'updated', 'dc:date']) {
+    const timestamp = Date.parse(firstTagContent(block, tag));
+    if (Number.isFinite(timestamp)) return timestamp;
+  }
+  return -Infinity;
 }
 
 function getTitle(block) {
@@ -282,7 +290,12 @@ async function main() {
   console.log(`Fetching feed: ${FEED_URL}`);
   const xml = await fetchText(FEED_URL);
 
-  const entries = extractEntries(xml).slice(0, POST_COUNT);
+  // Hugo feed order follows page weights. Rank dates before limiting the grid.
+  const entries = extractEntries(xml)
+    .map(block => ({ block, timestamp: publicationTime(block) }))
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .slice(0, POST_COUNT)
+    .map(entry => entry.block);
   if (entries.length === 0) {
     throw new Error('No <item>/<entry> elements found in the feed.');
   }
