@@ -40,12 +40,13 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/youtube-venv"
           "$RUNNER_TEMP/youtube-venv/bin/pip" install 'feedparser==6.0.14'
 
-      - name: Render the three latest videos
+      # This playlist contains uploads from the channel’s Videos tab.
+      - name: Render the three latest standard videos
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           "$RUNNER_TEMP/youtube-venv/bin/python" .youtube-cards/action.py \
-            --channel UCAE4j1DBQRS9b27rHIVwmeQ --max-videos 3 \
+            --playlist UULFAE4j1DBQRS9b27rHIVwmeQ --max-videos 3 \
             --youtube-api-key "$YOUTUBE_API_KEY" --show-duration true
 
       - name: Commit changed YouTube cards
