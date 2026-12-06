@@ -173,9 +173,9 @@
 ### Latest YouTube Videos
 
 <!-- BEGIN YOUTUBE-CARDS -->
+[![Flock Safety Camera Security for Cities #FlockSafety #MFA #AccessLogs](https://ytcards.demolab.com/?id=dDd-bSzlD1E&title=Flock+Safety+Camera+Security+for+Cities+%23FlockSafety+%23MFA+%23AccessLogs&lang=en&timestamp=1796443810&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=195 "Flock Safety Camera Security for Cities #FlockSafety #MFA #AccessLogs")](https://www.youtube.com/watch?v=dDd-bSzlD1E)
 [![CompTIA Security+ SY0-801 Practice Test · Part 3 Video Quiz #PracticeQuiz](https://ytcards.demolab.com/?id=Nt1Fthx53SY&title=CompTIA+Security%2B+SY0-801+Practice+Test+%C2%B7+Part+3+Video+Quiz+%23PracticeQuiz&lang=en&timestamp=1796420230&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=1091 "CompTIA Security+ SY0-801 Practice Test · Part 3 Video Quiz #PracticeQuiz")](https://www.youtube.com/watch?v=Nt1Fthx53SY)
 [![CCNA Practice Test - SimeonOnSecurity · Part 2 Video Quiz #PracticeQuiz](https://ytcards.demolab.com/?id=enlTvNHQ9rs&title=CCNA+Practice+Test+-+SimeonOnSecurity+%C2%B7+Part+2+Video+Quiz+%23PracticeQuiz&lang=en&timestamp=1796419827&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=2200 "CCNA Practice Test - SimeonOnSecurity · Part 2 Video Quiz #PracticeQuiz")](https://www.youtube.com/watch?v=enlTvNHQ9rs)
-[![General Security+ Practice Test - SimeonOnSecurity · Part 2 Video Quiz #PracticeQuiz](https://ytcards.demolab.com/?id=yEempoMVqXU&title=General+Security%2B+Practice+Test+-+SimeonOnSecurity+%C2%B7+Part+2+Video+Quiz+%23PracticeQuiz&lang=en&timestamp=1796419824&background_color=%230d1117&title_color=%23ffffff&stats_color=%23dedede&max_title_lines=1&width=250&border_radius=5&duration=203 "General Security+ Practice Test - SimeonOnSecurity · Part 2 Video Quiz #PracticeQuiz")](https://www.youtube.com/watch?v=yEempoMVqXU)
 <!-- END YOUTUBE-CARDS -->
 
 <!--
